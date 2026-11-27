@@ -3555,6 +3555,75 @@ class JobApplication(db.Model):
             == "submitted"
         )
 
+class JobApplicationDocument(db.Model):
+    __tablename__ = "job_application_documents"
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    application_id = db.Column(
+        db.Integer,
+        db.ForeignKey(
+            "job_applications.id",
+            ondelete="CASCADE"
+        ),
+        nullable=False,
+        index=True
+    )
+
+    document_number = db.Column(
+        db.Integer,
+        nullable=False
+    )
+
+    original_filename = db.Column(
+        db.String(255),
+        nullable=False
+    )
+
+    safe_filename = db.Column(
+        db.String(255),
+        nullable=False
+    )
+
+    s3_key = db.Column(
+        db.String(1000),
+        nullable=False
+    )
+
+    content_type = db.Column(
+        db.String(150),
+        nullable=True
+    )
+
+    file_size = db.Column(
+        db.BigInteger,
+        nullable=False
+    )
+
+    created_at = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow
+    )
+
+    application = db.relationship(
+        "JobApplication",
+        backref=db.backref(
+            "supporting_documents",
+            lazy=True,
+            order_by=(
+                "JobApplicationDocument."
+                "document_number"
+            ),
+            cascade="all, delete-orphan",
+            passive_deletes=True
+        )
+    )
+
+    
 class JobClaim(db.Model):
     __tablename__ = "job_claims"
 
