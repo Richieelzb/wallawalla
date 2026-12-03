@@ -1981,14 +1981,10 @@ async function loadFeaturedBusinesses() {
     }
 
     const latitudeElement =
-        document.getElementById(
-            "latitude"
-        );
+        document.getElementById("latitude");
 
     const longitudeElement =
-        document.getElementById(
-            "longitude"
-        );
+        document.getElementById("longitude");
 
     const loading =
         document.getElementById(
@@ -2005,121 +2001,122 @@ async function loadFeaturedBusinesses() {
             "featured-business-results"
         );
 
+    const content =
+        document.getElementById(
+            "featured-business-content"
+        );
+
     if (
-        !latitudeElement
-        || !longitudeElement
-        || !loading
-        || !message
-        || !results
+        !latitudeElement ||
+        !longitudeElement ||
+        !loading ||
+        !message ||
+        !results ||
+        !content
     ) {
+        console.error(
+            "Featured Businesses: Required HTML elements missing."
+        );
         return;
     }
 
-    const latitude =
-        latitudeElement.value;
-
-    const longitude =
-        longitudeElement.value;
+    const latitude = latitudeElement.value;
+    const longitude = longitudeElement.value;
 
     if (!latitude || !longitude) {
 
         message.textContent =
-            "Enable location to view nearby Featured businesses.";
+            "Please select a location to view Featured businesses.";
 
         return;
     }
 
     featuredBusinessesLoading = true;
 
-    loading.style.display =
-        "block";
-
-    message.textContent =
-        "";
-
-    results.innerHTML =
-        "";
+    loading.style.display = "block";
+    message.textContent = "";
+    results.innerHTML = "";
 
     try {
 
-        const parameters =
-            new URLSearchParams({
-                latitude:
-                    latitude,
+        const parameters = new URLSearchParams({
+            latitude: latitude,
+            longitude: longitude
+        });
 
-                longitude:
-                    longitude
-            });
+        const endpoint =
+            "https://search.wallawalla.co.za/api/featured-businesses?"
+            + parameters.toString();
 
-        const response = await fetch(
-            "https://search.wallawalla.co.za"
-            + "/api/featured-businesses?"
-            + parameters.toString()
+        console.log(
+            "Featured Businesses API:",
+            endpoint
+        );
+
+        const response = await fetch(endpoint, {
+            method: "GET",
+            mode: "cors",
+            credentials: "omit"
+        });
+
+        console.log(
+            "Featured Businesses HTTP Status:",
+            response.status
         );
 
         if (!response.ok) {
-
             throw new Error(
-                `Featured businesses request failed: ${response.status}`
+                "Featured Businesses API returned HTTP "
+                + response.status
             );
         }
 
-        const data =
-            await response.json();
+        const data = await response.json();
+
+        console.log(
+            "Featured Businesses API Response:",
+            data
+        );
 
         const businesses =
             Array.isArray(data.businesses)
                 ? data.businesses
                 : [];
 
-        businesses.forEach(
-            function (business) {
+        businesses.forEach(function (business) {
 
-                results.insertAdjacentHTML(
-                    "beforeend",
-                    createFeaturedBusinessCard(
-                        business
-                    )
-                );
-            }
-        );
-
-        const content =
-            document.getElementById(
-                "featured-business-content"
+            results.insertAdjacentHTML(
+                "beforeend",
+                createFeaturedBusinessCard(business)
             );
 
-        if (content) {
+        });
 
-            content.dataset.loaded =
-                "true";
-        }
+        content.dataset.loaded = "true";
 
         message.textContent =
-            businesses.length
-                ? `Showing ${businesses.length} featured businesses nearest to you`
+            businesses.length > 0
+                ? `Showing ${businesses.length} Featured businesses nearest to you`
                 : "No Featured businesses are currently available.";
 
     } catch (error) {
 
         console.error(
-            "Featured business error:",
+            "FEATURED BUSINESSES ERROR:",
             error
         );
 
         message.textContent =
-            "Unable to load Featured businesses.";
+            "Unable to load Featured businesses. "
+            + "Please try again.";
 
     } finally {
 
-        loading.style.display =
-            "none";
+        loading.style.display = "none";
 
-        featuredBusinessesLoading =
-            false;
+        featuredBusinessesLoading = false;
     }
 }
-
 </script>
 <script>
 
