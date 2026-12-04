@@ -1937,17 +1937,20 @@ function validateLocationRequired() {
 
 let featuredBusinessesLoading = false;
 
-async function toggleFeaturedBusinesses(button){
+async function toggleFeaturedBusinesses(button) {
 
-    const content =
-        document.getElementById(
-            "featured-business-content"
-        );
+    const content = document.getElementById(
+        "featured-business-content"
+    );
+
+    if (!content) {
+        return;
+    }
 
     const isOpen =
         content.style.display === "block";
 
-    if(isOpen){
+    if (isOpen) {
 
         content.style.display = "none";
 
@@ -1955,6 +1958,8 @@ async function toggleFeaturedBusinesses(button){
             "aria-expanded",
             "false"
         );
+
+        button.classList.remove("active");
 
         return;
     }
@@ -1966,14 +1971,14 @@ async function toggleFeaturedBusinesses(button){
         "true"
     );
 
-    if(content.dataset.loaded !== "true"){
+    button.classList.add("active");
+
+    if (content.dataset.loaded !== "true") {
         await loadFeaturedBusinesses();
     }
 }
 
-</script>
 
-<script>
 async function loadFeaturedBusinesses() {
 
     if (featuredBusinessesLoading) {
@@ -2017,16 +2022,17 @@ async function loadFeaturedBusinesses() {
         console.error(
             "Featured Businesses: Required HTML elements missing."
         );
+
         return;
     }
 
-    const latitude = latitudeElement.value;
-    const longitude = longitudeElement.value;
+    const latitude = latitudeElement.value.trim();
+    const longitude = longitudeElement.value.trim();
 
     if (!latitude || !longitude) {
 
         message.textContent =
-            "Please select a location to view Featured businesses.";
+            "Detecting your location. Please wait a moment.";
 
         return;
     }
@@ -2034,7 +2040,9 @@ async function loadFeaturedBusinesses() {
     featuredBusinessesLoading = true;
 
     loading.style.display = "block";
+
     message.textContent = "";
+
     results.innerHTML = "";
 
     try {
@@ -2045,38 +2053,26 @@ async function loadFeaturedBusinesses() {
         });
 
         const endpoint =
-            "https://search.wallawalla.co.za/api/featured-businesses?"
-            + parameters.toString();
+            "/api/home-featured-businesses?" +
+            parameters.toString();
 
-        console.log(
-            "Featured Businesses API:",
-            endpoint
-        );
-
-        const response = await fetch(endpoint, {
-            method: "GET",
-            mode: "cors",
-            credentials: "omit"
-        });
-
-        console.log(
-            "Featured Businesses HTTP Status:",
-            response.status
+        const response = await fetch(
+            endpoint,
+            {
+                method: "GET",
+                credentials: "same-origin"
+            }
         );
 
         if (!response.ok) {
+
             throw new Error(
-                "Featured Businesses API returned HTTP "
-                + response.status
+                "Featured Businesses request failed: " +
+                response.status
             );
         }
 
         const data = await response.json();
-
-        console.log(
-            "Featured Businesses API Response:",
-            data
-        );
 
         const businesses =
             Array.isArray(data.businesses)
@@ -2102,13 +2098,12 @@ async function loadFeaturedBusinesses() {
     } catch (error) {
 
         console.error(
-            "FEATURED BUSINESSES ERROR:",
+            "Featured Businesses error:",
             error
         );
 
         message.textContent =
-            "Unable to load Featured businesses. "
-            + "Please try again.";
+            "Unable to load Featured businesses. Please try again.";
 
     } finally {
 
@@ -2117,7 +2112,9 @@ async function loadFeaturedBusinesses() {
         featuredBusinessesLoading = false;
     }
 }
+
 </script>
+
 <script>
 
 function createFeaturedBusinessCard(
@@ -2835,6 +2832,18 @@ function setSelectedLocation(
     updateLocationModalCloseButton();
 
     resetFeaturedDirectories();
+
+    const featuredBusinessContent =
+        document.getElementById(
+            "featured-business-content"
+        );
+
+    if (
+        featuredBusinessContent &&
+        featuredBusinessContent.style.display === "block"
+    ) {
+        loadFeaturedBusinesses();
+    }
 
 
     loadBusinessCount(

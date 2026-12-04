@@ -25,6 +25,73 @@ DB_PASSWORD = os.getenv("DB_PASSWORD")
 
 API_KEY = os.getenv("GOOGLE_MAPS_API_KEY")
 
+
+@app.route("/api/home-featured-businesses", methods=["GET"])
+def home_featured_businesses():
+
+    latitude = request.args.get(
+        "latitude",
+        type=float
+    )
+
+    longitude = request.args.get(
+        "longitude",
+        type=float
+    )
+
+    if latitude is None or longitude is None:
+
+        return jsonify({
+            "status": "error",
+            "message": "Location is required."
+        }), 400
+
+    if not (-90 <= latitude <= 90 and -180 <= longitude <= 180):
+
+        return jsonify({
+            "status": "error",
+            "message": "Invalid location coordinates."
+        }), 400
+
+    try:
+
+        response = requests.get(
+            "https://search.wallawalla.co.za/api/featured-businesses",
+            params={
+                "latitude": latitude,
+                "longitude": longitude
+            },
+            timeout=20
+        )
+
+        response.raise_for_status()
+
+        data = response.json()
+
+        return jsonify(data), 200
+
+    except requests.RequestException:
+
+        app.logger.exception(
+            "Unable to retrieve Featured Businesses."
+        )
+
+        return jsonify({
+            "status": "error",
+            "message": "Unable to load Featured businesses."
+        }), 502
+
+    except ValueError:
+
+        app.logger.exception(
+            "Invalid Featured Businesses API response."
+        )
+
+        return jsonify({
+            "status": "error",
+            "message": "Invalid Featured Businesses response."
+        }), 502
+
 @app.route("/")
 def home():
 
