@@ -92,6 +92,72 @@ def home_featured_businesses():
             "message": "Invalid Featured Businesses response."
         }), 502
 
+@app.route("/api/home-featured-properties", methods=["GET"])
+def home_featured_properties():
+
+    latitude = request.args.get(
+        "latitude",
+        type=float
+    )
+
+    longitude = request.args.get(
+        "longitude",
+        type=float
+    )
+
+    if latitude is None or longitude is None:
+
+        return jsonify({
+            "status": "error",
+            "message": "Location is required."
+        }), 400
+
+    if not (-90 <= latitude <= 90 and -180 <= longitude <= 180):
+
+        return jsonify({
+            "status": "error",
+            "message": "Invalid location coordinates."
+        }), 400
+
+    try:
+
+        response = requests.get(
+            "https://property.wallawalla.co.za/api/featured-properties",
+            params={
+                "latitude": latitude,
+                "longitude": longitude
+            },
+            timeout=20
+        )
+
+        response.raise_for_status()
+
+        data = response.json()
+
+        return jsonify(data), 200
+
+    except requests.RequestException:
+
+        app.logger.exception(
+            "Unable to retrieve Featured Properties."
+        )
+
+        return jsonify({
+            "status": "error",
+            "message": "Unable to load Featured properties."
+        }), 502
+
+    except ValueError:
+
+        app.logger.exception(
+            "Invalid Featured Properties API response."
+        )
+
+        return jsonify({
+            "status": "error",
+            "message": "Invalid Featured Properties response."
+        }), 502
+
 @app.route("/")
 def home():
 

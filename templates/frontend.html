@@ -2209,17 +2209,20 @@ function createFeaturedBusinessCard(
 
 let featuredPropertiesLoading = false;
 
-async function toggleFeaturedProperties(button){
+async function toggleFeaturedProperties(button) {
 
-    const content =
-        document.getElementById(
-            "featured-property-content"
-        );
+    const content = document.getElementById(
+        "featured-property-content"
+    );
+
+    if (!content) {
+        return;
+    }
 
     const isOpen =
         content.style.display === "block";
 
-    if(isOpen){
+    if (isOpen) {
 
         content.style.display = "none";
 
@@ -2227,6 +2230,8 @@ async function toggleFeaturedProperties(button){
             "aria-expanded",
             "false"
         );
+
+        button.classList.remove("active");
 
         return;
     }
@@ -2238,14 +2243,13 @@ async function toggleFeaturedProperties(button){
         "true"
     );
 
-    if(content.dataset.loaded !== "true"){
+    button.classList.add("active");
+
+    if (content.dataset.loaded !== "true") {
         await loadFeaturedProperties();
     }
 }
 
-</script>
-
-<script>
 
 async function loadFeaturedProperties() {
 
@@ -2254,14 +2258,10 @@ async function loadFeaturedProperties() {
     }
 
     const latitudeElement =
-        document.getElementById(
-            "latitude"
-        );
+        document.getElementById("latitude");
 
     const longitudeElement =
-        document.getElementById(
-            "longitude"
-        );
+        document.getElementById("longitude");
 
     const loading =
         document.getElementById(
@@ -2278,118 +2278,110 @@ async function loadFeaturedProperties() {
             "featured-property-results"
         );
 
+    const content =
+        document.getElementById(
+            "featured-property-content"
+        );
+
     if (
-        !latitudeElement
-        || !longitudeElement
-        || !loading
-        || !message
-        || !results
+        !latitudeElement ||
+        !longitudeElement ||
+        !loading ||
+        !message ||
+        !results ||
+        !content
     ) {
+        console.error(
+            "Featured Properties: Required HTML elements missing."
+        );
+
         return;
     }
 
-    const latitude =
-        latitudeElement.value;
-
-    const longitude =
-        longitudeElement.value;
+    const latitude = latitudeElement.value.trim();
+    const longitude = longitudeElement.value.trim();
 
     if (!latitude || !longitude) {
 
         message.textContent =
-            "Enable location to view nearby Featured properties.";
+            "Detecting your location. Please wait a moment.";
 
         return;
     }
 
     featuredPropertiesLoading = true;
 
-    loading.style.display =
-        "block";
+    loading.style.display = "block";
 
-    message.textContent =
-        "";
+    message.textContent = "";
 
-    results.innerHTML =
-        "";
+    results.innerHTML = "";
 
     try {
 
-        const parameters =
-            new URLSearchParams({
-                latitude:
-                    latitude,
+        const parameters = new URLSearchParams({
+            latitude: latitude,
+            longitude: longitude
+        });
 
-                longitude:
-                    longitude
-            });
+        const endpoint =
+            "/api/home-featured-properties?" +
+            parameters.toString();
 
         const response = await fetch(
-            "https://property.wallawalla.co.za"
-            + "/api/featured-properties?"
-            + parameters.toString()
+            endpoint,
+            {
+                method: "GET",
+                credentials: "same-origin"
+            }
         );
 
         if (!response.ok) {
 
             throw new Error(
-                `Featured properties request failed: ${response.status}`
+                "Featured Properties request failed: " +
+                response.status
             );
         }
 
-        const data =
-            await response.json();
+        const data = await response.json();
 
         const properties =
             Array.isArray(data.properties)
                 ? data.properties
                 : [];
 
-        properties.forEach(
-            function (property) {
+        properties.forEach(function (property) {
 
-                results.insertAdjacentHTML(
-                    "beforeend",
-                    createPromotedPropertyCard(
-                        property
-                    )
-                );
-            }
-        );
-
-        const content =
-            document.getElementById(
-                "featured-property-content"
+            results.insertAdjacentHTML(
+                "beforeend",
+                createPromotedPropertyCard(property)
             );
 
-        if (content) {
+        });
 
-            content.dataset.loaded =
-                "true";
-        }
+        content.dataset.loaded = "true";
 
         message.textContent =
-            properties.length
-                ? `Showing ${properties.length} featured properties nearest to you`
+            properties.length > 0
+                ? `Showing ${properties.length} Featured properties nearest to you`
                 : "No Featured properties are currently available.";
 
     } catch (error) {
 
         console.error(
-            "Featured property error:",
+            "Featured Properties error:",
             error
         );
 
         message.textContent =
-            "Unable to load Featured properties.";
+            "Unable to load Featured properties. Please try again.";
 
     } finally {
 
-        loading.style.display =
-            "none";
+        loading.style.display = "none";
 
-        featuredPropertiesLoading =
-            false;
+        featuredPropertiesLoading = false;
     }
 }
 </script>
