@@ -2185,14 +2185,14 @@ class Car(db.Model):
     @property
     def dashboard_images(self):
         """
-        Free and Verified plans see up to three images.
+        Free and Verified plans see up to two images.
         Premium and Featured plans see all images.
         """
 
         if self.can_manage_listing:
             return self.images
 
-        return self.images[:3]
+        return self.images[:2]
 
     @property
     def main_image(self):
