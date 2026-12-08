@@ -4182,47 +4182,44 @@ function openJobSearch() {
    CATEGORY SEARCH
 ================================================= */
 
-function setSearch(
-    query
-) {
+/* =================================================
+   CATEGORY SEARCH
+   Populate search field without automatic search
+================================================= */
+
+function setSearch(query) {
 
     const searchInput =
-        document.getElementById(
-            "search-input"
-        );
+        document.getElementById("search-input");
 
-
-    if (searchInput) {
-
-        searchInput.value =
-            query;
-
-    }
-
-
-    if (!hasValidSelectedLocation()) {
-
-        openLocationModal();
-
-        showLocationMessage(
-            "A location is required before searching."
-        );
-
+    if (!searchInput) {
         return;
     }
 
+    // Populate the search field
+    searchInput.value = query;
 
-    const searchForm =
-        document.getElementById(
-            "google-search-form"
-        );
+    // Scroll to the Google search field
+    const googleSearch =
+        document.getElementById("home-google-search");
 
+    if (googleSearch) {
 
-    if (searchForm) {
-
-        searchForm.requestSubmit();
+        googleSearch.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
 
     }
+
+    // Focus the search field without submitting
+    setTimeout(function () {
+
+        searchInput.focus({
+            preventScroll: true
+        });
+
+    }, 400);
 
 }
 
