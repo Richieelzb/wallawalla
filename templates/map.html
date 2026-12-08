@@ -555,6 +555,30 @@
             text-decoration: none;
         }
 
+        /* =========================================
+        MAP VIEW BUTTON COLOURS
+        ========================================= */
+
+        /* Businesses - Green */
+        .wallawalla-info-window a.business-view-button {
+            background: #16a34a;
+        }
+
+        /* Properties - Blue */
+        .wallawalla-info-window a.property-view-button {
+            background: #1478dc;
+        }
+
+        /* Cars - Purple */
+        .wallawalla-info-window a.car-view-button {
+            background: #7c3aed;
+        }
+
+        /* Jobs - Orange */
+        .wallawalla-info-window a.job-view-button {
+            background: #f97316;
+        }
+
 
         /* =========================================
            MOBILE
@@ -1864,6 +1888,7 @@
                             href="${businessUrl}"
                             target="_blank"
                             rel="noopener noreferrer"
+                            class="business-view-button"
                         >
                             View Business
 
@@ -2032,6 +2057,7 @@
                             href="${propertyUrl}"
                             target="_blank"
                             rel="noopener noreferrer"
+                            class="property-view-button"
                         >
                             View Property
 
@@ -2212,7 +2238,7 @@
                             href="${carUrl}"
                             target="_blank"
                             rel="noopener noreferrer"
-                            style="background:#7c3aed;"
+                            class="car-view-button"
                         >
                             View Car
 
@@ -2421,7 +2447,7 @@
                             href="${jobUrl}"
                             target="_blank"
                             rel="noopener noreferrer"
-                            style="background:#f97316;"
+                            class="job-view-button"
                         >
                             View Job
 
