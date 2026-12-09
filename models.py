@@ -492,6 +492,46 @@ class Business(db.Model):
 
         return self.images[:1]
 
+# ==========================================================
+# BUSINESS LISTING VIEW COOLDOWN
+# One counted view per browser per business every 30 minutes
+# ==========================================================
+
+class BusinessViewCooldown(db.Model):
+
+    __tablename__ = "business_view_cooldowns"
+
+    business_id = db.Column(
+        db.Integer,
+        db.ForeignKey(
+            "business.id",
+            ondelete="CASCADE"
+        ),
+        primary_key=True,
+        nullable=False
+    )
+
+    visitor_hash = db.Column(
+        db.String(64),
+        primary_key=True,
+        nullable=False
+    )
+
+    last_counted_at = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow
+    )
+
+    business = db.relationship(
+        "Business",
+        backref=db.backref(
+            "view_cooldowns",
+            lazy=True,
+            passive_deletes=True
+        )
+    )
+
 class BusinessImage(db.Model):
     __tablename__ = "business_images"
 
@@ -1209,7 +1249,46 @@ class Property(db.Model):
 
         return self.images[:3]
 
+# ==========================================================
+# PROPERTY LISTING VIEW COOLDOWN
+# One counted view per browser per property every 30 minutes
+# ==========================================================
 
+class PropertyViewCooldown(db.Model):
+
+    __tablename__ = "property_view_cooldowns"
+
+    property_id = db.Column(
+        db.Integer,
+        db.ForeignKey(
+            "properties.id",
+            ondelete="CASCADE"
+        ),
+        primary_key=True,
+        nullable=False
+    )
+
+    visitor_hash = db.Column(
+        db.String(64),
+        primary_key=True,
+        nullable=False
+    )
+
+    last_counted_at = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow
+    )
+
+    property_listing = db.relationship(
+        "Property",
+        backref=db.backref(
+            "view_cooldowns",
+            lazy=True,
+            passive_deletes=True
+        )
+    )
+    
 class PropertyImage(db.Model):
     __tablename__ = "property_images"
 
@@ -2272,6 +2351,45 @@ class CarImage(db.Model):
         default=datetime.utcnow
     )
 
+# ==========================================================
+# CAR LISTING VIEW COOLDOWN
+# One view per browser per car every 30 minutes
+# ==========================================================
+
+class CarViewCooldown(db.Model):
+
+    __tablename__ = "car_view_cooldowns"
+
+    car_id = db.Column(
+        db.Integer,
+        db.ForeignKey(
+            "cars.id",
+            ondelete="CASCADE"
+        ),
+        primary_key=True,
+        nullable=False
+    )
+
+    visitor_hash = db.Column(
+        db.String(64),
+        primary_key=True,
+        nullable=False
+    )
+
+    last_counted_at = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow
+    )
+
+    car = db.relationship(
+        "Car",
+        backref=db.backref(
+            "view_cooldowns",
+            lazy=True,
+            passive_deletes=True
+        )
+    )
 
 class CarFeature(db.Model):
     __tablename__ = "car_features"
@@ -3362,6 +3480,45 @@ class Job(db.Model):
     def applications_count(self):
         return len(self.applications)
 
+# ==========================================================
+# JOB LISTING VIEW COOLDOWN
+# One counted view per browser per job every 30 minutes
+# ==========================================================
+
+class JobViewCooldown(db.Model):
+
+    __tablename__ = "job_view_cooldowns"
+
+    job_id = db.Column(
+        db.Integer,
+        db.ForeignKey(
+            "jobs.id",
+            ondelete="CASCADE"
+        ),
+        primary_key=True,
+        nullable=False
+    )
+
+    visitor_hash = db.Column(
+        db.String(64),
+        primary_key=True,
+        nullable=False
+    )
+
+    last_counted_at = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow
+    )
+
+    job_listing = db.relationship(
+        "Job",
+        backref=db.backref(
+            "view_cooldowns",
+            lazy=True,
+            passive_deletes=True
+        )
+    )
 
 class JobApplication(db.Model):
     __tablename__ = "job_applications"
