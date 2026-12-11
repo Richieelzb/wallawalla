@@ -1482,6 +1482,52 @@ class PropertyUpgradeRequest(db.Model):
         )
     )
 
+class PropertyApplication(db.Model):
+    __tablename__ = 'property_applications'
+    id = db.Column(db.Integer, primary_key=True)
+    property_id = db.Column(db.Integer, db.ForeignKey('properties.id', ondelete='CASCADE'), nullable=False, index=True)
+    full_name = db.Column(db.String(255), nullable=False)
+    email = db.Column(db.String(255), nullable=False, index=True)
+    phone = db.Column(db.String(30), nullable=False)
+    message = db.Column(db.Text)
+    application_type = db.Column(db.String(20), nullable=False)  # rental or sale_enquiry
+    status = db.Column(db.String(30), nullable=False, default='submitted', server_default='submitted')
+    owner_notes = db.Column(db.Text)
+    consent_given = db.Column(db.Boolean, nullable=False, default=False)
+    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow, onupdate=datetime.utcnow)
+    tracking_token_hash = db.Column(db.String(64), unique=True, index=True)
+    tracking_expires_at = db.Column(db.DateTime)
+    viewing_at = db.Column(db.DateTime)
+    viewing_location = db.Column(db.Text)
+    viewing_status = db.Column(db.String(30))
+    property_listing = db.relationship('Property', backref=db.backref('applications', lazy='dynamic', passive_deletes=True))
+    documents = db.relationship('PropertyApplicationDocument', backref='application', cascade='all, delete-orphan', passive_deletes=True, lazy=True)
+    history = db.relationship('PropertyApplicationHistory', backref='application', cascade='all, delete-orphan', passive_deletes=True, order_by='PropertyApplicationHistory.created_at.desc()', lazy=True)
+    @property
+    def reference(self):
+        return f'WA-PROP-{self.property_id}-{self.id}'
+
+class PropertyApplicationDocument(db.Model):
+    __tablename__ = 'property_application_documents'
+    id = db.Column(db.Integer, primary_key=True)
+    application_id = db.Column(db.Integer, db.ForeignKey('property_applications.id', ondelete='CASCADE'), nullable=False, index=True)
+    original_filename = db.Column(db.String(255), nullable=False)
+    s3_key = db.Column(db.String(1000), nullable=False)
+    content_type = db.Column(db.String(100), nullable=False)
+    file_size = db.Column(db.Integer, nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+
+class PropertyApplicationHistory(db.Model):
+    __tablename__ = 'property_application_history'
+    id = db.Column(db.Integer, primary_key=True)
+    application_id = db.Column(db.Integer, db.ForeignKey('property_applications.id', ondelete='CASCADE'), nullable=False, index=True)
+    previous_status = db.Column(db.String(30))
+    new_status = db.Column(db.String(30), nullable=False)
+    note = db.Column(db.Text)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+
+
 class Car(db.Model):
     __tablename__ = "cars"
 
