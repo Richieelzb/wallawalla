@@ -3694,6 +3694,92 @@ class JobApplication(db.Model):
         onupdate=datetime.utcnow
     )
 
+    # ==================================================
+    # INTERVIEW SCHEDULING
+    # ==================================================
+
+    interview_date = db.Column(
+        db.Date,
+        nullable=True
+    )
+
+    interview_time = db.Column(
+        db.Time,
+        nullable=True
+    )
+
+    interview_type = db.Column(
+        db.String(30),
+        nullable=True
+    )
+
+    # online, in_person, telephone
+
+    interview_location = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+    interview_notes = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+    interview_status = db.Column(
+        db.String(30),
+        nullable=True
+    )
+
+    # scheduled, completed, cancelled
+
+    interview_scheduled_at = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
+    # ==================================================
+    # APPLICATION DECISION
+    # ==================================================
+
+    decision_at = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
+    decision_reason = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+    # ==================================================
+    # APPLICANT NOTIFICATION
+    # ==================================================
+
+    last_notification_at = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
+    last_notification_type = db.Column(
+        db.String(50),
+        nullable=True
+    )
+
+    # ==================================================
+    # APPLICATION TRACKING
+    # ==================================================
+
+    tracking_token_hash = db.Column(
+        db.String(64),
+        nullable=True,
+        index=True
+    )
+
+    tracking_token_expires_at = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
     @property
     def application_reference(self):
         if not self.id:
@@ -3933,6 +4019,221 @@ class JobUpgradeRequest(db.Model):
         "Job",
         backref=db.backref(
             "upgrade_requests",
+            cascade="all, delete-orphan",
+            passive_deletes=True
+        )
+    )
+
+# ==========================================================
+# JOB APPLICATION STATUS HISTORY
+# ==========================================================
+
+class JobApplicationStatusHistory(db.Model):
+
+    __tablename__ = "job_application_status_history"
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    application_id = db.Column(
+        db.Integer,
+        db.ForeignKey(
+            "job_applications.id",
+            ondelete="CASCADE"
+        ),
+        nullable=False,
+        index=True
+    )
+
+    previous_status = db.Column(
+        db.String(30),
+        nullable=True
+    )
+
+    new_status = db.Column(
+        db.String(30),
+        nullable=False
+    )
+
+    changed_by_user_id = db.Column(
+        db.Integer,
+        db.ForeignKey(
+            "user.id",
+            ondelete="SET NULL"
+        ),
+        nullable=True
+    )
+
+    change_reason = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+    created_at = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow
+    )
+
+    application = db.relationship(
+        "JobApplication",
+        backref=db.backref(
+            "status_history",
+            lazy=True,
+            order_by=(
+                "JobApplicationStatusHistory.created_at.desc()"
+            ),
+            cascade="all, delete-orphan",
+            passive_deletes=True
+        )
+    )
+
+# ==========================================================
+# JOB APPLICATION INTERVIEW HISTORY
+# ==========================================================
+
+class JobApplicationInterviewHistory(db.Model):
+
+    __tablename__ = "job_application_interview_history"
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    application_id = db.Column(
+        db.Integer,
+        db.ForeignKey(
+            "job_applications.id",
+            ondelete="CASCADE"
+        ),
+        nullable=False,
+        index=True
+    )
+
+    interview_date = db.Column(
+        db.Date,
+        nullable=True
+    )
+
+    interview_time = db.Column(
+        db.Time,
+        nullable=True
+    )
+
+    interview_type = db.Column(
+        db.String(30),
+        nullable=True
+    )
+
+    interview_location = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+    interview_status = db.Column(
+        db.String(30),
+        nullable=False
+    )
+
+    # scheduled, rescheduled, completed, cancelled
+
+    changed_by_user_id = db.Column(
+        db.Integer,
+        db.ForeignKey(
+            "user.id",
+            ondelete="SET NULL"
+        ),
+        nullable=True
+    )
+
+    created_at = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow
+    )
+
+    application = db.relationship(
+        "JobApplication",
+        backref=db.backref(
+            "interview_history",
+            lazy=True,
+            order_by=(
+                "JobApplicationInterviewHistory.created_at.desc()"
+            ),
+            cascade="all, delete-orphan",
+            passive_deletes=True
+        )
+    )
+
+# ==========================================================
+# JOB APPLICATION NOTIFICATION HISTORY
+# ==========================================================
+
+class JobApplicationNotification(db.Model):
+
+    __tablename__ = "job_application_notifications"
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    application_id = db.Column(
+        db.Integer,
+        db.ForeignKey(
+            "job_applications.id",
+            ondelete="CASCADE"
+        ),
+        nullable=False,
+        index=True
+    )
+
+    notification_type = db.Column(
+        db.String(50),
+        nullable=False
+    )
+
+    recipient_email = db.Column(
+        db.String(255),
+        nullable=False
+    )
+
+    delivery_status = db.Column(
+        db.String(30),
+        nullable=False,
+        default="pending",
+        server_default="pending"
+    )
+
+    # pending, sent, failed
+
+    sent_at = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
+    error_message = db.Column(
+        db.Text,
+        nullable=True
+    )
+
+    created_at = db.Column(
+        db.DateTime,
+        nullable=False,
+        default=datetime.utcnow
+    )
+
+    application = db.relationship(
+        "JobApplication",
+        backref=db.backref(
+            "notifications",
+            lazy=True,
+            order_by=(
+                "JobApplicationNotification.created_at.desc()"
+            ),
             cascade="all, delete-orphan",
             passive_deletes=True
         )
