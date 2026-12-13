@@ -12450,3 +12450,75 @@ h3:nth-of-type(8) + p strong {
     font-size: 10px;
     font-weight: 900;
 }
+
+/* =========================================
+   GOOGLE SEARCH AND CATEGORIES
+   MAIN BORDER CONTAINER
+========================================= */
+
+.home-google-search-container {
+    width: 100%;
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #d7e2f0;
+    border-radius: 24px;
+
+    padding: 22px;
+
+    margin-top: 24px;
+    margin-bottom: 30px;
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+}
+
+
+/* =========================================
+   GOOGLE SEARCH INSIDE CONTAINER
+========================================= */
+
+.home-google-search-container .home-google-search {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   CATEGORIES INSIDE CONTAINER
+========================================= */
+
+.home-google-search-container .home-categories {
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   VIEW MORE CATEGORIES
+========================================= */
+
+.home-google-search-container .view-more-categories {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 20px auto 5px;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+
+    .home-google-search-container {
+        padding: 15px;
+
+        border-radius: 18px;
+
+        margin-top: 20px;
+        margin-bottom: 25px;
+    }
+
+}
