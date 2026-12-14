@@ -2682,6 +2682,11 @@ class Job(db.Model):
         server_default="false"
     )
 
+    claim_link_sent_at = db.Column(
+        db.DateTime,
+        nullable=True
+    )
+
     created_by_admin = db.Column(
         db.Boolean,
         nullable=False,
