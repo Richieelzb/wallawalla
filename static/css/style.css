@@ -12522,3 +12522,118 @@ h3:nth-of-type(8) + p strong {
     }
 
 }
+
+/* =========================================
+   WALLAWALLA HOMEPAGE - DARK BACKGROUND
+========================================= */
+
+body.wallawalla-homepage {
+    background: linear-gradient(
+        135deg,
+        #080f1c 0%,
+        #111827 45%,
+        #172554 100%
+    );
+
+    background-attachment: fixed;
+
+    color: #f8fafc;
+}
+
+/* Main homepage sections */
+
+.wallawalla-homepage .wallawalla-home-hero,
+.wallawalla-homepage .home-discovery-content {
+    background: transparent;
+}
+
+/* Homepage headings */
+
+.wallawalla-homepage .home-hero-heading h1 {
+    color: #ffffff;
+}
+
+.wallawalla-homepage .home-hero-heading p {
+    color: #cbd5e1;
+}
+
+/* Listing cards */
+
+.wallawalla-homepage .home-listing-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Card headings */
+
+.wallawalla-homepage .home-listing-body h2 {
+    color: #ffffff;
+}
+
+/* Card descriptions */
+
+.wallawalla-homepage .home-listing-description {
+    color: #cbd5e1;
+}
+
+/* Active location */
+
+.wallawalla-homepage .home-active-location {
+    background: #1e293b;
+    color: #ffffff;
+    border: 1px solid #334155;
+}
+
+/* Explore on Map */
+
+.wallawalla-homepage .explore-map-section {
+    background: #1e293b;
+    border: 1px solid #334155;
+}
+
+.wallawalla-homepage .explore-map-text h3 {
+    color: #ffffff;
+}
+
+.wallawalla-homepage .explore-map-text p {
+    color: #cbd5e1;
+}
+
+/* Google search container */
+
+.wallawalla-homepage .home-google-search-container {
+    background: #1e293b;
+    border: 1px solid #334155;
+}
+
+/* Categories */
+
+.wallawalla-homepage .home-categories {
+    background: transparent;
+}
+
+.wallawalla-homepage .home-category-item {
+    color: #ffffff;
+}
+
+/* Featured directories */
+
+.wallawalla-homepage .promoted-directory {
+    background: #1e293b;
+    border: 1px solid #334155;
+}
+
+/* Features */
+
+.wallawalla-homepage .features {
+    background: transparent;
+}
+
+.wallawalla-homepage .features h4 {
+    color: #ffffff;
+}
+
+.wallawalla-homepage .features p {
+    color: #cbd5e1;
+}
