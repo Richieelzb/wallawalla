@@ -12637,3 +12637,12 @@ body.wallawalla-homepage {
 .wallawalla-homepage .features p {
     color: #cbd5e1;
 }
+
+/* =========================================
+   HOMEPAGE LOCATION ADDRESS - WHITE TEXT
+========================================= */
+
+.wallawalla-homepage .home-active-location .current-location-text {
+    color: #ffffff !important;
+    font-weight: 600;
+}
