@@ -12646,3 +12646,19 @@ body.wallawalla-homepage {
     color: #ffffff !important;
     font-weight: 600;
 }
+
+/* HOMEPAGE HERO TEXT */
+
+.wallawalla-home-hero .home-hero-heading h1 {
+    color: #000000 !important;
+}
+
+/* Near You remains green */
+.wallawalla-home-hero .home-hero-heading h1 span {
+    color: #99d420 !important;
+}
+
+/* Description black */
+.wallawalla-home-hero .home-hero-heading p {
+    color: #000000 !important;
+}
