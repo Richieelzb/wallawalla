@@ -12649,14 +12649,14 @@ body.wallawalla-homepage {
 
 /* HOMEPAGE HERO TEXT */
 
-/* Find It - Blue */
+/* Find It - Green */
 .wallawalla-home-hero .home-hero-heading h1 {
-    color: #007bff !important;
+    color: #99d420 !important;
 }
 
-/* Near You - Green */
+/* Near You - Dark Blue */
 .wallawalla-home-hero .home-hero-heading h1 span {
-    color: #99d420 !important;
+    color: #003366 !important;
 }
 
 /* Description - Black */
