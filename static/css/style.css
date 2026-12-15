@@ -12651,12 +12651,13 @@ body.wallawalla-homepage {
 
 /* Find It - Green */
 .wallawalla-home-hero .home-hero-heading h1 {
-    color: #99d420 !important;
+    color: #003366 !important;
+    
 }
 
 /* Near You - Dark Blue */
 .wallawalla-home-hero .home-hero-heading h1 span {
-    color: #003366 !important;
+    color: #99d420 !important;
 }
 
 /* Description - Black */
