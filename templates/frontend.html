@@ -1242,6 +1242,88 @@
 
 {% endif %}
 
+<!-- =====================================================
+     FEATURED JOBS
+====================================================== -->
+
+<section
+    id="featured-job-directory"
+    class="promoted-directory featured-directory"
+    style="display:none;"
+>
+
+    <button
+        type="button"
+        class="promoted-directory-header"
+        id="featured-job-button"
+        aria-expanded="false"
+        aria-controls="featured-job-content"
+        onclick="toggleFeaturedJobs(this)"
+    >
+
+        <span class="promoted-directory-title">
+
+            <span class="promoted-directory-icon featured-icon">
+                <i class="fa-solid fa-briefcase"></i>
+            </span>
+
+            <span>
+                <strong>Featured Jobs</strong>
+
+                <small>
+                    Featured job opportunities near you
+                </small>
+            </span>
+
+        </span>
+
+        <span class="promoted-directory-summary">
+
+            <span
+                id="featured-job-count"
+                class="promoted-job-count"
+            >0</span>
+
+            <span class="promoted-count-label">
+                jobs
+            </span>
+
+            <i class="fa-solid fa-chevron-down promoted-toggle-icon"></i>
+
+        </span>
+
+    </button>
+
+    <div
+        id="featured-job-content"
+        class="promoted-directory-content"
+        data-loaded="false"
+        style="display:none;"
+    >
+
+        <div
+            id="featured-job-loading"
+            class="promoted-loading"
+            style="display:none;"
+        >
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Loading Featured jobs...
+        </div>
+
+        <div
+            id="featured-job-message"
+            class="promoted-message"
+        ></div>
+
+        <div
+            id="featured-job-results"
+            class="promoted-business-grid"
+        ></div>
+
+    </div>
+
+</section>
+
 <!-- =============================
      BUSINESS & PROPERTY
 =================================== -->
@@ -2862,6 +2944,8 @@ function setSelectedLocation(
         selectedLongitude
     );
 
+    checkFeaturedJobs();
+
 
     return true;
 }
@@ -4394,6 +4478,12 @@ function resetFeaturedDirectories() {
                 "featured-car-results",
             message:
                 "featured-car-message"
+        },
+        {
+            content: "featured-job-content",
+            button: "featured-job-button",
+            results: "featured-job-results",
+            message: "featured-job-message"
         }
     ];
 
@@ -5081,6 +5171,176 @@ function escapeHomepageText(value) {
     async
     defer
 ></script>
+
+<script>
+
+let featuredJobsLoading = false;
+
+const FEATURED_JOBS_API =
+    "https://jobs.wallawalla.co.za/api/featured-jobs";
+
+function escapeFeaturedJobText(value) {
+
+    const element = document.createElement("div");
+
+    element.textContent = String(value ?? "");
+
+    return element.innerHTML;
+}
+
+function getFeaturedJobLocation() {
+
+    const latitude = Number(
+        document.getElementById("latitude")?.value
+    );
+
+    const longitude = Number(
+        document.getElementById("longitude")?.value
+    );
+
+    if (
+        !document.getElementById("latitude")?.value ||
+        !document.getElementById("longitude")?.value ||
+        !Number.isFinite(latitude) ||
+        !Number.isFinite(longitude)
+    ) {
+        return null;
+    }
+
+    return { latitude, longitude };
+}
+
+async function checkFeaturedJobs() {
+
+    const section =
+        document.getElementById("featured-job-directory");
+
+    const count =
+        document.getElementById("featured-job-count");
+
+    const location = getFeaturedJobLocation();
+
+    if (!section || !count || !location) {
+        return;
+    }
+
+    try {
+
+        const parameters = new URLSearchParams({
+            latitude: String(location.latitude),
+            longitude: String(location.longitude)
+        });
+
+        const response = await fetch(
+            FEATURED_JOBS_API + "?" + parameters.toString(),
+            {
+                method: "GET",
+                mode: "cors",
+                credentials: "omit"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                "Featured Jobs request failed: " + response.status
+            );
+        }
+
+        const data = await response.json();
+
+        const jobs = Array.isArray(data.jobs)
+            ? data.jobs
+            : [];
+
+        count.textContent = String(jobs.length);
+
+        section.style.display =
+            jobs.length > 0 ? "block" : "none";
+
+        const results =
+            document.getElementById("featured-job-results");
+
+        results.replaceChildren();
+
+        jobs.forEach(function (job) {
+
+            const card = document.createElement("article");
+            card.className = "promoted-business-card";
+
+            const title = document.createElement("h3");
+            title.textContent = job.title || "Job";
+
+            const company = document.createElement("p");
+            company.className = "promoted-business-category";
+            company.textContent = job.company_name || "";
+
+            const distance = document.createElement("p");
+            distance.className = "promoted-business-distance";
+
+            distance.textContent =
+                job.distance == null
+                    ? "Distance unavailable"
+                    : Number(job.distance).toFixed(1) + " km away";
+
+            const description = document.createElement("p");
+            description.className = "promoted-business-description";
+            description.textContent = job.description || "";
+
+            const link = document.createElement("a");
+            link.className = "promoted-view-button";
+            link.textContent = "View Job";
+
+            const parameters = new URLSearchParams({
+                latitude: String(location.latitude),
+                longitude: String(location.longitude),
+                address: localStorage.getItem("wallawallaAddress") || ""
+            });
+
+            link.href =
+                "https://jobs.wallawalla.co.za/job/" +
+                encodeURIComponent(job.id) +
+                "?" +
+                parameters.toString();
+
+            card.append(
+                title,
+                company,
+                distance,
+                description,
+                link
+            );
+
+            results.appendChild(card);
+        });
+
+        section.dataset.loaded = "true";
+
+    } catch (error) {
+
+        console.error("Featured Jobs error:", error);
+
+        section.style.display = "none";
+    }
+}
+
+function toggleFeaturedJobs(button) {
+
+    const content =
+        document.getElementById("featured-job-content");
+
+    const opening = content.style.display !== "block";
+
+    content.style.display = opening ? "block" : "none";
+
+    button.setAttribute(
+        "aria-expanded",
+        String(opening)
+    );
+
+    button.classList.toggle("active", opening);
+}
+
+</script>
 
 </body>
 
