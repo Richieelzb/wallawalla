@@ -12664,3 +12664,75 @@ body.wallawalla-homepage {
 .wallawalla-home-hero .home-hero-heading p {
     color: #000000 !important;
 }
+
+/* =====================================================
+   WALLAWALLA - FEATURED JOBS ORANGE THEME
+===================================================== */
+
+#featured-job-directory {
+    border: 2px solid #f97316;
+    border-radius: 14px;
+    background: #fff7ed;
+    overflow: hidden;
+}
+
+#featured-job-directory .promoted-directory-header {
+    background: #ea580c;
+    color: #ffffff;
+}
+
+#featured-job-directory .promoted-directory-title strong,
+#featured-job-directory .promoted-directory-title small,
+#featured-job-directory .promoted-count-label,
+#featured-job-directory .promoted-toggle-icon {
+    color: #ffffff;
+}
+
+#featured-job-directory .promoted-directory-icon {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+#featured-job-directory .promoted-job-count {
+    background: #ffffff;
+    color: #c2410c;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 800;
+}
+
+#featured-job-directory .promoted-directory-content {
+    background: #fff7ed;
+    padding: 20px;
+}
+
+#featured-job-directory .promoted-business-card {
+    background: #ffffff;
+    border: 2px solid #fed7aa;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+#featured-job-directory .promoted-business-card h3 {
+    color: #9a3412;
+}
+
+#featured-job-directory .promoted-business-category {
+    color: #ea580c;
+}
+
+#featured-job-directory .promoted-view-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f97316;
+    color: #ffffff;
+    padding: 11px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+#featured-job-directory .promoted-view-button:hover {
+    background: #c2410c;
+}
