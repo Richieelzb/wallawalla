@@ -12774,3 +12774,13 @@ body.wallawalla-homepage {
 .wallawalla-homepage .brand-l-purple {
     color: #a33cff !important;
 }
+
+.home-brand-name {
+    font-size: 32px;
+}
+
+@media (max-width: 600px) {
+    .home-brand-name {
+        font-size: 27px;
+    }
+}
