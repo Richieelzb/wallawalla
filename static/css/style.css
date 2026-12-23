@@ -12736,3 +12736,41 @@ body.wallawalla-homepage {
 #featured-job-directory .promoted-view-button:hover {
     background: #c2410c;
 }
+
+/* ==========================================
+   NEW WALLAWALLA MULTICOLOUR LETTERING
+========================================== */
+
+.wallawalla-homepage .home-brand-name {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    font-style: italic;
+}
+
+/* Walla - White */
+.wallawalla-homepage .brand-walla-white {
+    color: #ffffff !important;
+}
+
+/* W - Bright Green */
+.wallawalla-homepage .brand-w-green {
+    color: #65ef00 !important;
+}
+
+/* a - Cyan Blue */
+.wallawalla-homepage .brand-a-blue {
+    color: #00baff !important;
+}
+
+/* l - Orange */
+.wallawalla-homepage .brand-l-orange {
+    color: #ff9000 !important;
+}
+
+/* l - Purple */
+.wallawalla-homepage .brand-l-purple {
+    color: #a33cff !important;
+}
