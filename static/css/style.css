@@ -12784,3 +12784,44 @@ body.wallawalla-homepage {
         font-size: 27px;
     }
 }
+
+/* WALLAWALLA BRAND NAME */
+
+.home-brand-name {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 38px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+.brand-walla-white {
+    color: #ffffff;
+}
+
+.brand-w-green {
+    color: #66ff00;
+}
+
+.brand-a-blue {
+    color: #00aeef;
+}
+
+.brand-l-orange {
+    color: #ff8c00;
+}
+
+.brand-l-purple {
+    color: #a33df5;
+}
+
+@media (max-width: 600px) {
+    .home-brand-name {
+        font-size: 28px;
+        letter-spacing: -1.5px;
+    }
+}
