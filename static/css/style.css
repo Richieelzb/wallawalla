@@ -12825,3 +12825,53 @@ body.wallawalla-homepage {
         letter-spacing: -1.5px;
     }
 }
+
+/* =========================================
+   GOOGLE RESULTS WALLAWALLA BRAND
+========================================= */
+
+.google-results-page .results-brand-name {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+
+    letter-spacing: -1.5px;
+    line-height: 1;
+}
+
+.google-results-page .results-brand-name .brand-walla-white {
+    color: #ffffff;
+    -webkit-text-stroke: 0.6px #374151;
+}
+
+.google-results-page .results-brand-name .brand-w-green {
+    color: #66ff00;
+}
+
+.google-results-page .results-brand-name .brand-a-blue {
+    color: #00aeef;
+}
+
+.google-results-page .results-brand-name .brand-l-orange {
+    color: #ff8c00;
+}
+
+.google-results-page .results-brand-name .brand-l-purple {
+    color: #a33df5;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .google-results-page .results-brand-name {
+        font-size: 23px;
+        letter-spacing: -1px;
+    }
+
+}

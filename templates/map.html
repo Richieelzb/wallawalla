@@ -579,6 +579,45 @@
             background: #f97316;
         }
 
+        /* =========================================
+        WALLAWALLA MAP BRAND
+        ========================================= */
+
+        .map-brand-name {
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            font-style: italic;
+
+            letter-spacing: -1.5px;
+            line-height: 1;
+        }
+
+        .map-brand-name .brand-walla-white {
+            color: #ffffff;
+            -webkit-text-stroke: 0.6px #374151;
+        }
+
+        .map-brand-name .brand-w-green {
+            color: #66ff00;
+        }
+
+        .map-brand-name .brand-a-blue {
+            color: #00aeef;
+        }
+
+        .map-brand-name .brand-l-orange {
+            color: #ff8c00;
+        }
+
+        .map-brand-name .brand-l-purple {
+            color: #a33df5;
+        }
+
 
         /* =========================================
            MOBILE
@@ -590,6 +629,11 @@
                 min-height: 65px;
 
                 padding: 9px 11px;
+            }
+
+            .map-brand-name {
+                font-size: 22px;
+                letter-spacing: -1px;
             }
 
 
@@ -802,9 +846,9 @@
 
         <div class="map-brand-text">
 
-            <strong>
-                <span class="brand-green">WALLA</span><span class="brand-blue">WALLA</span>
-            </strong>
+            <div class="map-brand-name">
+                <span class="brand-walla-white">Walla</span><span class="brand-w-green">W</span><span class="brand-a-blue">a</span><span class="brand-l-orange">l</span><span class="brand-l-purple">l</span><span class="brand-a-blue">a</span>
+            </div>
 
             <small>
                 Explore businesses, properties, cars and jobs
